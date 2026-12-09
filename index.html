@@ -256,7 +256,7 @@ figcaption{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--
         <h3>How far one leak can travel</h3>
         <p>Each dot is a device. Red dots hold a copy. Watch what happens after the first share.</p>
       </div>
-      <div class="spread-box"><canvas id="spread" role="img" aria-label="Animated network: a single leaked file spreads from one device to over a hundred others."></canvas></div>
+      <div class="spread-box"><canvas id="spread" role="img" aria-label="Animated network: a single leaked file spreads from the first device to over a hundred others."></canvas></div>
       <div class="row spread-ui">
         <div class="counter"><b id="spreadCount">1</b>devices holding a copy</div>
         <button class="btn" id="spreadReplay" type="button">Replay</button>
@@ -545,7 +545,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
       if(T>s.t&&p>0){x.strokeStyle='rgba(196,22,28,.55)';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x+(d.x-s.x)*p,s.y+(d.y-s.y)*p);x.stroke()}});
     let n=0;nodes.forEach((d,i)=>{const on=d.t<=T;if(on)n++;x.fillStyle=on?'#c4161c':'#b8bec4';x.beginPath();x.arc(d.x,d.y,i===0?6:3.4,0,6.283);x.fill()});
     const s0=nodes[0];x.strokeStyle='#121212';x.lineWidth=1.5;x.beginPath();x.arc(s0.x,s0.y,11,0,6.283);x.stroke();
-    x.fillStyle='#121212';x.font='600 12px "Libre Franklin", sans-serif';x.fillText('Her phone',s0.x-28,s0.y+28);
+    x.fillStyle='#121212';x.font='600 12px "Libre Franklin", sans-serif';x.fillText('First device',s0.x-32,s0.y+28);
     cnt.textContent=n}
   function tick(now){T=(now-start)*1.3;draw();if(T<maxT+200)raf=requestAnimationFrame(tick)}
   function play(){cancelAnimationFrame(raf);if(reduce){T=Infinity;draw();return}start=performance.now();raf=requestAnimationFrame(tick)}
